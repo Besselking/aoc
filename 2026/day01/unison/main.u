@@ -1,0 +1,26 @@
+day01.part1.solve input = 
+    input
+      |> Input.nats
+      |> NatBag.fromList
+      |> NatBag.occurrenceList
+      |> sortBy (Tuple.at2)
+      |> List.reverse
+      |> List.take 3
+      |> List.map (Tuple.at1)
+      |> toNonempty
+      |> Optional.getOrBug "NEI"
+      |> reduceLeft (Nat.*)
+      |> Nat.toText
+
+day01.part2.solve input = 
+    input
+      |> Input.nats
+      |> NatBag.fromList
+      |> NatBag.occurrenceList
+      |> sortBy (Tuple.at2)
+      |> List.take 3
+      |> List.map (Tuple.at1)
+      |> toNonempty
+      |> Optional.getOrBug "NEI"
+      |> reduceLeft (Nat.*)
+      |> Nat.toText
