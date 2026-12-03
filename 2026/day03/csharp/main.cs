@@ -42,3 +42,25 @@ foreach ((int y, int x) in trees)
     }
 }
 Console.WriteLine($"Part 1: {squareCount}");
+
+int rotatedSquareCount = 0;
+
+foreach ((int y, int x) in trees)
+{
+    foreach ((int yc, int xc) in trees)
+    {
+        if (y >= yc || x >= xc) continue;
+        
+        int dy = yc - y;
+        int dx = xc - x;
+
+        bool bottomCorner = trees.Contains((yc + dx, xc - dy));
+        bool leftCorner = trees.Contains((y + dx, x - dy));
+        if (bottomCorner && leftCorner)
+        {
+            rotatedSquareCount++;
+        }
+    }
+}
+
+Console.WriteLine($"Part 2: {rotatedSquareCount + squareCount}");
