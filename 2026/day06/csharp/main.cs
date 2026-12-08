@@ -1,7 +1,5 @@
 #!/bin/env dotnet
 
-using Microsoft.VisualBasic;
-
 ReadOnlySpan<char> input = File.ReadAllText("../input.txt");
 
 List<(int, int)> connections = [];
